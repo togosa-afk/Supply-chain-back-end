@@ -1,7 +1,7 @@
 import express from 'express';
-import { add } from './adding.controller';
+import { add } from './product.controller';
 import { validate } from '../../middleware/validate.middleware';
-import { productSchema } from './adding.validation';
+import { productSchema } from './product.validation';
 import { authenticateJWT } from '../../middleware/auth.middleware';
 
 const router = express.Router();

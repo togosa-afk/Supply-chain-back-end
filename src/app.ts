@@ -3,7 +3,7 @@ import cors from 'cors';
 import { errorMiddleware } from './middleware/error.middleware';
 import { requestLogger } from './middleware/request-logger.middleware';
 import routerApp from './modules/auth/auth.routes';
-import routerServices from './modules/adding/adding.routes'
+import routerServices from './modules/product/product.routes'
 import sequelize from './db';
 
 export const createApp = () => {

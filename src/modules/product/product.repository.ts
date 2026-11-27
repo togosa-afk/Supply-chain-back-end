@@ -1,5 +1,5 @@
 import Product from "../../models/product";
-import type { ProductDto } from "./adding.dto";
+import type { ProductDto } from "./product.dto";
 
 const create = async (
   data: ProductDto & { manufacturer_id: string; company_name: string },

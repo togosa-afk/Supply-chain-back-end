@@ -24,6 +24,7 @@ class Product extends Model<
   declare is_active: CreationOptional<boolean>;
   declare created_at: CreationOptional<Date>;
   declare updated_at: CreationOptional<Date | null>;
+  declare img_url: CreationOptional<string>
 }
 
 Product.init(
@@ -89,6 +90,10 @@ Product.init(
       type: DataTypes.DATE,
       allowNull: true,
     },
+    img_url:{
+      type: DataTypes.STRING,
+      allowNull:true
+    }
   },
   {
     sequelize,

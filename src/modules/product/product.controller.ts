@@ -1,5 +1,5 @@
 import { Response } from 'express';
-import { productService } from './adding.service';
+import { productService } from './product.service';
 import { AuthRequest } from '../../middleware/auth.middleware';
 
 const isDev = process.env.NODE_ENV !== 'production';
