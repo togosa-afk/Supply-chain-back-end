@@ -31,3 +31,14 @@ export const add = async (req: AuthRequest, res: Response): Promise<void> => {
     }
   }
 };
+
+const remove = async (req:AuthRequest, res:Response) =>{
+  try{
+    const userId = req.user?.id
+    if(!userId){
+      res.status(404).json({message:'User Not Found'})
+    }
+  }catch(error){
+
+  }
+}

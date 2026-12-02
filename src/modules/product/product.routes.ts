@@ -8,4 +8,5 @@ const router = express.Router();
 
 router.post('/service/addproduct', authenticateJWT, validate(productSchema), add);
 
+
 export default router;

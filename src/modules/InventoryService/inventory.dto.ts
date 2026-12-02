@@ -1,16 +1,15 @@
-// this for company
 export interface InventoryComReq {
   product_id: string;
   quantity: number;
-  reserved_quantity: number;
 }
-export interface InventoryMarReq{
+
+export interface InventoryMarReq {
   product_id: string;
   reserved_quantity: number;
 }
 
 
-export interface InventoryRes {
+export interface InventoryDto {
   id: string;
   product_id: string;
   quantity: number;

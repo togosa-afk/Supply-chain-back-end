@@ -29,6 +29,7 @@ Inventory.init(
     product_id: {
       type: DataTypes.UUID,
       allowNull: false,
+      unique: true,
       references: { model: "products", key: "id" },
       onUpdate: "CASCADE",
       onDelete: "CASCADE",
@@ -36,10 +37,12 @@ Inventory.init(
     quantity: {
       type: DataTypes.INTEGER,
       allowNull: false,
+      validate: { min: 0 },
     },
     reserved_quantity: {
       type: DataTypes.INTEGER,
       allowNull: false,
+      validate: { min: 0 },
     },
     created_at: {
       type: DataTypes.DATE,
