@@ -14,7 +14,7 @@ export interface ProductReqDto {
 }
 
 // --- Output DTOs ---
-export interface ProductResponseDto {
+export interface ProductResDto {
   id: string;
   name: string;
   manufacturer_id: string;

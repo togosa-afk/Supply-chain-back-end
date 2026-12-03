@@ -1,17 +1,24 @@
-import { z } from 'zod';
+import { z } from "zod";
 
 // Product validation
-export const productSchema = z.object({
-  name: z.string().min(3, 'name is required'),
-  quantity: z.number().min(1000, 'you must add more than 1000'),
-  min_order_qaun: z.number(),
-  max_order_qaun: z.number(),
-  img_url: z.url(),
-  discription: z.string().min(500, 'you must add more than 500 ch'),
-  category_id: z.string().min(1, 'category_id is required'),
-  unit_price: z.number().positive('unit_price must be positive')
-  
-}).refine((data) => data.min_order_qaun <= data.max_order_qaun, {
-  message: 'min_order_qaun must be less than or equal to max_order_qaun',
-  path: ['min_order_qaun'],
-});
+export const productSchema = z
+  .object({
+    name: z.string().min(3, "name is required"),
+    minimum_order_quantity: z.number().positive(),
+    maximum_order_quantity: z.number().positive(),
+    img_url: z.url(),
+    category_id: z.string().min(1, "category_id is required"),
+    unit_price: z.string().min(1, "sku is required"),
+    sku: z.string().min(1, "sku is required"),
+    description: z.string().min(1, "description is required"),
+    is_active: z.boolean().default(true),
+    currency: z.string(),  
+  })
+  .refine(
+    (data) => data.minimum_order_quantity <= data.maximum_order_quantity,
+    {
+      message:
+        "minimum_order_quantity must be less than or equal to maximum_order_quantity",
+      path: ["minimum_order_quantity"],
+    },
+  );

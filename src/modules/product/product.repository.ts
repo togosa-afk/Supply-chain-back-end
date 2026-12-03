@@ -8,9 +8,9 @@ const create = async ( data: ProductReqDto) => {
 const findById= async (id:string) =>{
   return Product.findByPk(id)
 }
-// TODO:join product with user id
-const findByManufacturer = async (id:string) =>{
 
+const findByManufacturer = async (id:string) =>{
+  return Product.findOne({where:{manufacturer_id:id}})
 }
 
 const remove = async (id:string) =>{
@@ -20,5 +20,6 @@ const remove = async (id:string) =>{
 export const productRepository = {
   create,
   findById,
-  remove
+  remove,
+  findByManufacturer
 };

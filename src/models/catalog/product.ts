@@ -54,14 +54,14 @@ Product.init(
       allowNull: false,
     },
     category_id: {
-      type: DataTypes.UUID,
+      type: DataTypes.STRING,
       allowNull: false,
       references: { model: "categories", key: "id" },
       onUpdate: "CASCADE",
       onDelete: "RESTRICT",
     },
     unit_price: {
-      type: DataTypes.DECIMAL(12, 2),
+      type: DataTypes.STRING,
       allowNull: false,
     },
     currency: {

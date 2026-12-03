@@ -1,44 +1,81 @@
-import { Response } from 'express';
-import { productService } from './product.service';
-import { AuthRequest } from '../../middleware/auth.middleware';
+import { Response } from "express";
+import { productService } from "./product.service";
+import { AuthRequest, ProductAuthReq } from "../../middleware/auth.middleware";
 
-const isDev = process.env.NODE_ENV !== 'production';
+const isDev = process.env.NODE_ENV !== "production";
 
 export const add = async (req: AuthRequest, res: Response): Promise<void> => {
   try {
     const userId = req.user!.id;
     if (!userId) {
-      res.status(404).json({ message: 'User not found' });
+      res.status(404).json({ message: "User not found" });
       return;
     }
     const product = await productService.add(userId, req.body);
     res.status(201).json({
-      message: 'Product added successfully',
+      message: "Product added successfully",
       product,
     });
   } catch (error) {
-    if (error instanceof Error && error.message === 'USER_NOT_FOUND') {
-      res.status(404).json({ message: 'User not found' });
-    } else if (error instanceof Error && error.message === 'CAN\'T_ADD_PRODUCTS_WITH_THIS_ROLR') {
-      res.status(403).json({ message: 'Cannot add products with this role' });
+    if (error instanceof Error && error.message === "USER_NOT_FOUND") {
+      res.status(404).json({ message: "User not found" });
+    } else if (
+      error instanceof Error &&
+      error.message === "CAN'T_ADD_PRODUCTS_WITH_THIS_ROLE"
+    ) {
+      res.status(403).json({ message: "Cannot add products with this role" });
     } else {
-      console.error('[ADD_PRODUCT ERROR]', error);
+      console.error("[ADD_PRODUCT ERROR]", error);
       res.status(500).json({
-        message: 'Internal server error',
-        ...(isDev && { error: error instanceof Error ? error.message : String(error) }),
+        message: "Internal server error",
+        ...(isDev && {
+          error: error instanceof Error ? error.message : String(error),
+        }),
         ...(isDev && error instanceof Error && { stack: error.stack }),
       });
     }
   }
 };
 
-const remove = async (req:AuthRequest, res:Response) =>{
-  try{
-    const userId = req.user?.id
-    if(!userId){
-      res.status(404).json({message:'User Not Found'})
-    }
-  }catch(error){
+export const remove = async (req: ProductAuthReq, res: Response) => {
+  try {
+    const userId = req.user?.id;
 
+    if (!userId) {
+      res.status(401).json({ message: "User not found" });
+      return;
+    }
+
+    const productId =
+      req.params.productId ||
+      req.body?.product?.product_id ||
+      req.body?.product_id;
+
+    if (!productId) {
+      res.status(400).json({ message: "product_id is required" });
+      return;
+    }
+
+    await productService.remove(productId, userId);
+
+    res.status(200).json({
+      message: "Deleted",
+    });
+  } catch (error) {
+    if (error instanceof Error && error.message === "USER_NOT_FOUND") {
+      res.status(404).json({ message: "User not found" });
+    } else if (
+      error instanceof Error &&
+      error.message === "PRODUCT_NOT_FOUND"
+    ) {
+      res.status(404).json({ message: "PRODUCT_NOT_FOUND" });
+    } else if (error instanceof Error && error.message === "UNAUTHORIZED") {
+      res.status(403).json({ message: "UNAUTHORIZED" });
+    } else {
+      console.error("[REMOVE_PRODUCT ERROR]", error);
+      res.status(500).json({
+        message: "Internal server error",
+      });
+    }
   }
-}
+};
