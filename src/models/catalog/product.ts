@@ -24,7 +24,7 @@ class Product extends Model<
   declare is_active: CreationOptional<boolean>;
   declare created_at: CreationOptional<Date>;
   declare updated_at: CreationOptional<Date | null>;
-  declare img_url: CreationOptional<string>
+  declare img_url: CreationOptional<string>;
 }
 
 Product.init(
@@ -54,7 +54,7 @@ Product.init(
       allowNull: false,
     },
     category_id: {
-      type: DataTypes.STRING,
+      type: DataTypes.UUID,
       allowNull: false,
       references: { model: "categories", key: "id" },
       onUpdate: "CASCADE",
@@ -90,10 +90,10 @@ Product.init(
       type: DataTypes.DATE,
       allowNull: true,
     },
-    img_url:{
+    img_url: {
       type: DataTypes.STRING,
-      allowNull:true
-    }
+      allowNull: true,
+    },
   },
   {
     sequelize,
