@@ -1,9 +1,9 @@
 import { NextFunction, Request, Response } from 'express';
 import jwt from 'jsonwebtoken';
 import { env } from '../config/env';
-
+import {globalRole} from '../modules/auth/auth.types'
 export interface AuthRequest extends Request {
-  user?: { id: string; email: string };
+  user?: { id: string; email: string,role:globalRole };
 }
 
 export const authenticateJWT = (req: AuthRequest, res: Response, next: NextFunction): void => {
@@ -20,8 +20,9 @@ export const authenticateJWT = (req: AuthRequest, res: Response, next: NextFunct
     const payload = jwt.verify(token, env.jwtSecret as string) as {
       id: string;
       email: string;
+      role: globalRole
     };
-    req.user = { id: payload.id, email: payload.email };
+    req.user = { id: payload.id, email: payload.email, role: payload.role };
     next();
   } catch (err) {
     res.status(403).json({ message: 'Invalid or expired token' });
