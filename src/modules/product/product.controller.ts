@@ -1,6 +1,6 @@
 import { Response } from "express";
 import { productService } from "./product.service";
-import { AuthRequest, ProductAuthReq } from "../../middleware/auth.middleware";
+import { AuthRequest } from "../../middleware/auth.middleware";
 
 const isDev = process.env.NODE_ENV !== "production";
 
@@ -37,8 +37,11 @@ export const add = async (req: AuthRequest, res: Response): Promise<void> => {
   }
 };
 
-export const remove = async (req: ProductAuthReq, res: Response) => {
+export const remove = async (req:AuthRequest , res: Response) => {
   try {
+    // improve the logic to get productId from params or body, 
+    // and also check if the user is authorized to delete the product
+    // and remove usr info from body if present, as it should not be sent in the request body for deletion
     const userId = req.user?.id;
 
     if (!userId) {
@@ -46,10 +49,7 @@ export const remove = async (req: ProductAuthReq, res: Response) => {
       return;
     }
 
-    const productId =
-      req.params.productId ||
-      req.body?.product?.product_id ||
-      req.body?.product_id;
+    const productId = req.body?.product_id
 
     if (!productId) {
       res.status(400).json({ message: "product_id is required" });

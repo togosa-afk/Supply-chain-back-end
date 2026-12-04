@@ -7,7 +7,7 @@ export const requestLogger = (req: Request, _res: Response, next: NextFunction):
       : undefined;
 
   if (body) {
-    console.log(`<----------------Start of Req--------------------->\n [REQ] ${req.method} ${req.originalUrl}\n<-------------------Body---------------------->\n`, body,'<--------------------End of requests------------------------->');
+    console.log(`<----------------Start of Req--------------------->\n [REQ] ${req.method} ${req.originalUrl}\n<-------------------Body---------------------->\n`, body,'\n<--------------------End of requests------------------------->');
   } else {
     console.log(`[REQ] ${req.method} ${req.originalUrl}`);
   }

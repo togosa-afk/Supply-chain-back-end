@@ -6,11 +6,6 @@ export interface AuthRequest extends Request {
   user?: { id: string; email: string,role:globalRole };
 }
 
-export interface ProductAuthReq extends Request {
-  user?: { id: string,role:globalRole },
-  product?: {product_id:string, is_active:boolean}
-}
-
 export const authenticateJWT = (req: AuthRequest, res: Response, next: NextFunction): void => {
   const header = req.headers.authorization;
 

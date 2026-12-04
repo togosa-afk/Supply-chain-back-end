@@ -7,7 +7,7 @@ import { authenticateJWT } from '../../middleware/auth.middleware';
 const router = express.Router();
 
 router.post('/service/product/crate', authenticateJWT, validate(productSchema), add);
-router.delete('/service/product/remove/:productId', authenticateJWT, remove);
+router.delete('/service/product/remove', authenticateJWT, remove);
 router.delete('/service/product/remove', authenticateJWT, remove);
 
 
